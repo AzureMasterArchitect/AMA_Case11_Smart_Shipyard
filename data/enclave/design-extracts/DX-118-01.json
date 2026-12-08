@@ -1,0 +1,22 @@
+{
+  "extractId": "DX-118-01",
+  "changeOrderId": "CO-118",
+  "hullId": "H-2601",
+  "drawing": "ER-STR-SCRB-revB",
+  "source": "Synthetic PLM extract",
+  "confidentiality": "CLIENT-CONFIDENTIAL",
+  "changes": [
+    {
+      "workType": "JOINT_WELDING",
+      "quantity": 56,
+      "unit": "m",
+      "description": "Scrubber foundation welds"
+    },
+    {
+      "workType": "PIPING_OUTFITTING",
+      "quantity": 148,
+      "unit": "spools",
+      "description": "Wash-water piping"
+    }
+  ]
+}

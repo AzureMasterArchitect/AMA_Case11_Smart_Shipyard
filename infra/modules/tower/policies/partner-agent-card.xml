@@ -1,0 +1,38 @@
+<policies>
+  <!--
+    Policy template of the partner "get-agent-card" operation (08 section 8, 06 section 8.4).
+    apim.bicep substitutes the double-underscore tokens with replace(). Every supportedInterfaces[].url of the card is rewritten
+    to the gateway, so A2A clients send JSON-RPC only through API Management.
+  -->
+  <inbound>
+    <base />
+    <authentication-managed-identity resource="__BACKEND_RESOURCE__" client-id="__APIM_CLIENT_ID__" />
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    <set-query-parameter name="subscription-key" exists-action="delete" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+    <choose>
+      <when condition="@(context.Response.StatusCode == 200)">
+        <set-body>@{
+          JObject card = context.Response.Body.As<JObject>(preserveContent: true);
+          JArray interfaces = card["supportedInterfaces"] as JArray;
+          if (interfaces != null) {
+            foreach (JToken item in interfaces) {
+              if (item.Type == JTokenType.Object) {
+                item["url"] = "__GATEWAY_BASE__";
+              }
+            }
+          }
+          return card.ToString(Newtonsoft.Json.Formatting.None);
+        }</set-body>
+      </when>
+    </choose>
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

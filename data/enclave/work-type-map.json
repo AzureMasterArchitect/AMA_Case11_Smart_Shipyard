@@ -1,0 +1,26 @@
+{
+  "BLOCK_FABRICATION": {
+    "activityId": "A01",
+    "productivityPerDay": 6.5,
+    "unit": "t",
+    "dockNeed": "NONE"
+  },
+  "JOINT_WELDING": {
+    "activityId": "A05",
+    "productivityPerDay": 28,
+    "unit": "m",
+    "dockNeed": "DOCK-1"
+  },
+  "PIPING_OUTFITTING": {
+    "activityId": "A10",
+    "productivityPerDay": 37,
+    "unit": "spools",
+    "dockNeed": "QUAY-1"
+  },
+  "DECKHOUSE_OUTFITTING": {
+    "activityId": "A11",
+    "productivityPerDay": 12,
+    "unit": "cabin-units",
+    "dockNeed": "QUAY-1"
+  }
+}

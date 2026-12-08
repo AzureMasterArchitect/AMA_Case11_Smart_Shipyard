@@ -1,0 +1,311 @@
+<policies>
+  <!--
+    Policy template of the partner "send-message" operation (08 section 8, 06 section 8.4, SEC-06).
+    apim.bicep substitutes the double-underscore tokens with replace(); the allowlist lists come from
+    src/shared/shipyard_common/data/wp_allowlist.json. The allowlist expression mirrors
+    shipyard_common.allowlist.violations() applied to json.loads() of the raw body: it returns a JSON array
+    of every violating path in the same order as Python, and "[]" when the body may pass. Bodies that strict
+    JSON rejects (invalid UTF-8, comments, single quotes, raw control characters in strings) are
+    "$ (not a JSON object)", so nothing can be hidden from the allowlist in syntax that Newtonsoft tolerates.
+    Expressions avoid "&", brace and quote character literals so the rawxml template stays unambiguous.
+  -->
+  <inbound>
+    <base />
+    <!-- 1. Allowlist -->
+    <set-variable name="allowlistViolations" value="@{
+      string[] topFields = "__ALLOWED_TOP__".Split(',');
+      string[] methods = "__ALLOWED_METHODS__".Split(',');
+      string[] paramsFields = "__ALLOWED_PARAMS__".Split(',');
+      string[] messageFields = "__ALLOWED_MESSAGE__".Split(',');
+      string[] partFields = "__ALLOWED_PART__".Split(',');
+      string[] wpFields = "__ALLOWED_WP__".Split(',');
+      string[] windowFields = "__ALLOWED_WINDOW__".Split(',');
+      string[] quantityFields = "__ALLOWED_QUANTITIES__".Split(',');
+      JArray found = new JArray();
+      byte[] raw = context.Request.Body == null ? new byte[0] : context.Request.Body.As<byte[]>(preserveContent: true);
+      if (raw.Length > __MAX_BODY_BYTES__) {
+        found.Add("$ (body too large)");
+        return found.ToString(Newtonsoft.Json.Formatting.None);
+      }
+      string text = Encoding.UTF8.GetString(raw);
+      bool strictJson = Encoding.UTF8.GetBytes(text).SequenceEqual(raw);
+      bool inString = false;
+      bool escaped = false;
+      int previous = 0;
+      int depth = 0;
+      foreach (char c in text) {
+        if (!strictJson) {
+          break;
+        }
+        int code = (int)c;
+        if (inString) {
+          if (escaped) {
+            escaped = false;
+          } else if (code == 92) {
+            escaped = true;
+          } else if (code == 34) {
+            inString = false;
+            previous = code;
+          } else if (code < 32) {
+            strictJson = false;
+          }
+          continue;
+        }
+        if (code == 32 || code == 9 || code == 10 || code == 13) {
+          continue;
+        }
+        if (depth == 0 ? previous != 0 : false) {
+          strictJson = false;
+        } else if (code == 34) {
+          inString = true;
+        } else if (code == 123 || code == 91) {
+          depth++;
+        } else if (code == 125 || code == 93) {
+          depth--;
+          strictJson = !(previous == 44 || previous == 58);
+        } else if (code == 58) {
+          strictJson = previous == 34;
+        } else if (code == 44) {
+          strictJson = !(previous == 44 || previous == 58 || previous == 91 || previous == 123);
+        } else if ("-+.0123456789eEtrufalsnNIiy".IndexOf(c) == -1) {
+          strictJson = false;
+        }
+        previous = code;
+      }
+      JToken body = null;
+      if (strictJson) {
+        try {
+          body = JToken.Parse(text);
+        } catch (Exception) {
+          body = null;
+        }
+      }
+      if (body == null || body.Type != JTokenType.Object) {
+        found.Add("$ (not a JSON object)");
+        return found.ToString(Newtonsoft.Json.Formatting.None);
+      }
+      JObject root = (JObject)body;
+      foreach (string key in root.Properties().Select(p => p.Name).OrderBy(k => k, StringComparer.Ordinal)) {
+        if (!topFields.Contains(key)) {
+          found.Add("$." + key);
+        }
+      }
+
+      JToken method = root["method"];
+      string methodText = null;
+      if (method == null || method.Type == JTokenType.Null) {
+        methodText = "None";
+      } else if (method.Type == JTokenType.String) {
+        methodText = methods.Contains((string)method) ? null : (string)method;
+      } else if (method.Type == JTokenType.Date) {
+        methodText = method.ToString(Newtonsoft.Json.Formatting.None).Trim((char)34);
+      } else if (method.Type == JTokenType.Boolean) {
+        methodText = (bool)method ? "True" : "False";
+      } else if (method.Type == JTokenType.Integer) {
+        methodText = method.ToString(Newtonsoft.Json.Formatting.None);
+      } else if (method.Type == JTokenType.Float) {
+        double number = (double)method;
+        if (double.IsNaN(number)) {
+          methodText = "nan";
+        } else if (double.IsInfinity(number)) {
+          methodText = number > 0 ? "inf" : "-inf";
+        } else {
+          string roundTrip = method.ToString(Newtonsoft.Json.Formatting.None);
+          int e = roundTrip.IndexOf('E');
+          string tail = e == -1 ? "0" : roundTrip.Substring(e + 1);
+          int exponent = int.Parse(tail.TrimStart('+', '-'));
+          if (tail[0] == '-') {
+            exponent = -exponent;
+          }
+          string mantissa = (e == -1 ? roundTrip : roundTrip.Substring(0, e)).TrimStart('-');
+          int point = mantissa.IndexOf('.') == -1 ? mantissa.Length : mantissa.IndexOf('.');
+          string digits = mantissa.Replace(".", "");
+          exponent = exponent + point - 1 - (digits.Length - digits.TrimStart('0').Length);
+          digits = digits.Trim('0');
+          string sign = number < 0 || 1.0 / number < 0 ? "-" : "";
+          if (digits.Length == 0) {
+            methodText = sign + "0.0";
+          } else if (exponent < -4 || exponent > 15) {
+            methodText = sign + digits.Substring(0, 1) + (digits.Length == 1 ? "" : "." + digits.Substring(1))
+              + (exponent < 0 ? "e-" : "e+") + Math.Abs(exponent).ToString("00");
+          } else if (exponent < 0) {
+            methodText = sign + "0." + "".PadRight(-exponent - 1, '0') + digits;
+          } else {
+            string whole = digits.PadRight(exponent + 1, '0');
+            methodText = sign + whole.Substring(0, exponent + 1) + "."
+              + (whole.Length == exponent + 1 ? "0" : whole.Substring(exponent + 1));
+          }
+        }
+      } else {
+        methodText = method.ToString(Newtonsoft.Json.Formatting.None);
+      }
+      if (methodText != null) {
+        found.Add("$.method (" + methodText + ")");
+      }
+
+      JToken prm = root["params"];
+      bool prmFalsy = prm == null
+        || prm.Type == JTokenType.Null
+        || (prm.Type == JTokenType.Boolean ? !(bool)prm : false)
+        || (prm.Type == JTokenType.Integer ? prm.ToString() == "0" : false)
+        || (prm.Type == JTokenType.Float ? (double)prm == 0.0 : false)
+        || (prm.Type == JTokenType.String ? ((string)prm).Length == 0 : false)
+        || ((prm.Type == JTokenType.Array || prm.Type == JTokenType.Object) ? !prm.HasValues : false);
+      if (!prmFalsy) {
+        if (prm.Type != JTokenType.Object) {
+          found.Add("$.params (not an object)");
+          return found.ToString(Newtonsoft.Json.Formatting.None);
+        }
+      }
+      JObject paramsObj = prmFalsy ? new JObject() : (JObject)prm;
+      foreach (string key in paramsObj.Properties().Select(p => p.Name).OrderBy(k => k, StringComparer.Ordinal)) {
+        if (!paramsFields.Contains(key)) {
+          found.Add("$.params." + key);
+        }
+      }
+
+      JToken message = paramsObj["message"];
+      if (message == null || message.Type == JTokenType.Null) {
+        return found.ToString(Newtonsoft.Json.Formatting.None);
+      }
+      if (message.Type != JTokenType.Object) {
+        found.Add("$.params.message (not an object)");
+        return found.ToString(Newtonsoft.Json.Formatting.None);
+      }
+      JObject messageObj = (JObject)message;
+      foreach (string key in messageObj.Properties().Select(p => p.Name).OrderBy(k => k, StringComparer.Ordinal)) {
+        if (!messageFields.Contains(key)) {
+          found.Add("$.params.message." + key);
+        }
+      }
+
+      JToken parts = messageObj["parts"];
+      bool partsFalsy = parts == null
+        || parts.Type == JTokenType.Null
+        || (parts.Type == JTokenType.Boolean ? !(bool)parts : false)
+        || (parts.Type == JTokenType.Integer ? parts.ToString() == "0" : false)
+        || (parts.Type == JTokenType.Float ? (double)parts == 0.0 : false)
+        || (parts.Type == JTokenType.String ? ((string)parts).Length == 0 : false)
+        || ((parts.Type == JTokenType.Array || parts.Type == JTokenType.Object) ? !parts.HasValues : false);
+      if (partsFalsy) {
+        return found.ToString(Newtonsoft.Json.Formatting.None);
+      }
+      int index = 0;
+      if (parts.Type == JTokenType.Object || parts.Type == JTokenType.String || parts.Type == JTokenType.Date) {
+        int count = 0;
+        if (parts.Type == JTokenType.Object) {
+          count = ((JObject)parts).Count;
+        } else {
+          string partsText = parts.Type == JTokenType.String
+            ? (string)parts
+            : parts.ToString(Newtonsoft.Json.Formatting.None).Trim((char)34);
+          count = partsText.Length;
+          for (int i = 1; i != partsText.Length; i++) {
+            if (char.IsSurrogatePair(partsText[i - 1], partsText[i])) {
+              count--;
+            }
+          }
+        }
+        while (index != count) {
+          found.Add("$.params.message.parts[" + index + "] (only data parts are allowed)");
+          index++;
+        }
+        return found.ToString(Newtonsoft.Json.Formatting.None);
+      }
+      if (parts.Type != JTokenType.Array) {
+        found.Add("$.params.message.parts (not a list)");
+        return found.ToString(Newtonsoft.Json.Formatting.None);
+      }
+      foreach (JToken part in (JArray)parts) {
+        string path = "$.params.message.parts[" + index + "]";
+        index++;
+        if (part.Type != JTokenType.Object || ((JObject)part).Property("data") == null) {
+          found.Add(path + " (only data parts are allowed)");
+          continue;
+        }
+        JObject partObj = (JObject)part;
+        foreach (string key in partObj.Properties().Select(p => p.Name).OrderBy(k => k, StringComparer.Ordinal)) {
+          if (!partFields.Contains(key)) {
+            found.Add(path + "." + key);
+          }
+        }
+        JToken data = partObj["data"];
+        if (data.Type != JTokenType.Object) {
+          found.Add(path + ".data (not an object)");
+          continue;
+        }
+        JObject dataObj = (JObject)data;
+        foreach (string key in dataObj.Properties().Select(p => p.Name).OrderBy(k => k, StringComparer.Ordinal)) {
+          if (!wpFields.Contains(key)) {
+            found.Add(path + ".data." + key);
+          }
+        }
+        JToken window = dataObj["window"];
+        if (window != null) {
+          if (window.Type == JTokenType.Object) {
+            foreach (string key in ((JObject)window).Properties().Select(p => p.Name).OrderBy(k => k, StringComparer.Ordinal)) {
+              if (!windowFields.Contains(key)) {
+                found.Add(path + ".data.window." + key);
+              }
+            }
+          }
+        }
+        JToken quantities = dataObj["quantities"];
+        if (quantities != null) {
+          if (quantities.Type == JTokenType.Object) {
+            foreach (string key in ((JObject)quantities).Properties().Select(p => p.Name).OrderBy(k => k, StringComparer.Ordinal)) {
+              if (!quantityFields.Contains(key)) {
+                found.Add(path + ".data.quantities." + key);
+              }
+            }
+          }
+        }
+      }
+      return found.ToString(Newtonsoft.Json.Formatting.None);
+    }" />
+    <choose>
+      <when condition="@((string)context.Variables["allowlistViolations"] != "[]")">
+        <return-response>
+          <set-status code="400" reason="Bad Request" />
+          <set-header name="Content-Type" exists-action="override">
+            <value>application/json</value>
+          </set-header>
+          <set-body>@{
+            JArray details = JArray.Parse((string)context.Variables["allowlistViolations"]);
+            return new JObject(
+              new JProperty("error", "ALLOWLIST_VIOLATION"),
+              new JProperty("message", (string)details[0]),
+              new JProperty("details", details)).ToString(Newtonsoft.Json.Formatting.None);
+          }</set-body>
+        </return-response>
+      </when>
+    </choose>
+    <!-- 2. Rate limit per subscription -->
+    <rate-limit calls="30" renewal-period="60" />
+    <!-- 3. Backend authentication with id-apim -->
+    <authentication-managed-identity resource="__BACKEND_RESOURCE__" client-id="__APIM_CLIENT_ID__" />
+    <!-- 4. Never forward the partner key -->
+    <set-header name="Ocp-Apim-Subscription-Key" exists-action="delete" />
+    <set-query-parameter name="subscription-key" exists-action="delete" />
+  </inbound>
+  <backend>
+    <base />
+  </backend>
+  <outbound>
+    <base />
+    <choose>
+      <when condition="@(context.Response.Body == null ? false : context.Response.Body.As<byte[]>(preserveContent: true).Length > 65536)">
+        <return-response>
+          <set-status code="502" reason="Bad Gateway" />
+          <set-header name="Content-Type" exists-action="override">
+            <value>application/json</value>
+          </set-header>
+          <set-body>{"error":"UPSTREAM_ERROR","message":"partner response too large"}</set-body>
+        </return-response>
+      </when>
+    </choose>
+  </outbound>
+  <on-error>
+    <base />
+  </on-error>
+</policies>

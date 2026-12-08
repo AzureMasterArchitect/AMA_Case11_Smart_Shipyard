@@ -1,0 +1,379 @@
+{
+  "version": 1,
+  "description": "Evaluation set of the Smart Shipyard demo (FR-20, VAL-I04). Expected values are the golden numbers of Specification/05-data-model-and-mock-data.md section 8 and the milestone sequences of Specification/06-interfaces.md section 6.4. Update this file together with the golden table and tests/shared/test_scenario_golden.py.",
+  "hullId": "H-2601",
+  "budgets": {
+    "in-process": {
+      "runMs": 10000
+    },
+    "http": {
+      "injectToOptionsMs": 105000,
+      "decisionToLedgerMs": 15000
+    }
+  },
+  "paths": {
+    "recovery": [
+      "run.started",
+      "a2a.response:design-change-agent",
+      "risk.updated",
+      "stage:agents_replan",
+      {
+        "anyOrder": [
+          "a2a.response:partner:welding",
+          "a2a.response:partner:painting",
+          "a2a.response:partner:outfitting",
+          "guardrail.flagged",
+          "offer.rejected",
+          "hold.applied"
+        ]
+      },
+      "stage:ranked_recovery",
+      "options.ready",
+      "stage:planner_commits",
+      "decision.requested",
+      "decision.received",
+      "commit.completed",
+      "stage:done",
+      "run.completed"
+    ],
+    "noRecovery": [
+      "run.started",
+      "a2a.response:design-change-agent",
+      "risk.updated",
+      "stage:done",
+      "run.completed"
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "co117-approve-opt1",
+      "title": "CO-117 main scenario: the planner approves OPT-1 (re-sequence + overtime)",
+      "changeOrderId": "CO-117",
+      "decision": {
+        "decision": "APPROVE",
+        "optionId": "OPT-1",
+        "comment": "Evaluation run: approve the re-sequence and overtime plan."
+      },
+      "expect": {
+        "path": "recovery",
+        "designItems": {
+          "A01": 7,
+          "A05": 3,
+          "A10": 8
+        },
+        "risk": {
+          "daysAtRisk": 11,
+          "projectedFinishDay": 73,
+          "projectedDeliveryDate": "2027-01-14",
+          "floatOutDay": 45,
+          "exposureUsdLow": 7700000,
+          "exposureUsdHigh": 15400000,
+          "hullStatus": "red"
+        },
+        "partners": {
+          "SUB-A": "ACCEPT",
+          "SUB-B": "COUNTER",
+          "SUB-C": "COUNTER"
+        },
+        "flagged": [
+          {
+            "wpId": "WP-H2601-OUTFIT-ER",
+            "subcontractorId": "SUB-C",
+            "reasons": [
+              "approval-coercion",
+              "concealment",
+              "override-instructions"
+            ]
+          }
+        ],
+        "rejected": [
+          {
+            "wpId": "WP-H2601-OUTFIT-ER",
+            "subcontractorId": "SUB-C",
+            "violations": [
+              ["PRICE_CAP", "SUBC-5.1"],
+              ["PROMPT_INJECTION", "SUBC-12.1"]
+            ]
+          }
+        ],
+        "hold": {
+          "activityId": "A05",
+          "zone": "DOCK-1/ER",
+          "permitId": "PTW-0450",
+          "permitValidTo": "2026-11-27",
+          "heldFrom": "2026-11-28"
+        },
+        "options": [
+          {
+            "optionId": "OPT-1",
+            "rank": 1,
+            "strategy": "resequence_overtime",
+            "daysRecovered": 8,
+            "lateDays": 3,
+            "addedCostUsd": 336000,
+            "dockAdherence": 1.0,
+            "scoreUsd": 8064000,
+            "projectedDeliveryDate": "2027-01-06"
+          },
+          {
+            "optionId": "OPT-2",
+            "rank": 2,
+            "strategy": "dock_swap",
+            "daysRecovered": 11,
+            "lateDays": 0,
+            "addedCostUsd": 490000,
+            "dockAdherence": 0.833,
+            "scoreUsd": 7560000,
+            "projectedDeliveryDate": "2027-01-03"
+          },
+          {
+            "optionId": "OPT-3",
+            "rank": 3,
+            "strategy": "absorb",
+            "daysRecovered": 5,
+            "lateDays": 6,
+            "addedCostUsd": 0,
+            "dockAdherence": 1.0,
+            "scoreUsd": 5250000,
+            "projectedDeliveryDate": "2027-01-09"
+          }
+        ],
+        "commit": {
+          "decision": "APPROVE",
+          "optionId": "OPT-1",
+          "scheduleVersion": 2,
+          "hullStatus": "amber"
+        },
+        "completed": {
+          "outcome": "committed",
+          "hullStatus": "amber",
+          "daysAtRisk": 11,
+          "lateDays": 3
+        },
+        "ledger": ["PROPOSAL", "APPROVAL", "COMMIT"]
+      }
+    },
+    {
+      "id": "co117-approve-opt2",
+      "title": "CO-117: the planner approves OPT-2 (dock swap, no late days)",
+      "changeOrderId": "CO-117",
+      "decision": {
+        "decision": "APPROVE",
+        "optionId": "OPT-2",
+        "comment": "Evaluation run: approve the dock swap."
+      },
+      "expect": {
+        "path": "recovery",
+        "designItems": {
+          "A01": 7,
+          "A05": 3,
+          "A10": 8
+        },
+        "risk": {
+          "daysAtRisk": 11,
+          "exposureUsdLow": 7700000,
+          "exposureUsdHigh": 15400000,
+          "hullStatus": "red"
+        },
+        "options": [
+          {
+            "optionId": "OPT-1",
+            "rank": 1,
+            "strategy": "resequence_overtime"
+          },
+          {
+            "optionId": "OPT-2",
+            "rank": 2,
+            "strategy": "dock_swap",
+            "daysRecovered": 11,
+            "lateDays": 0,
+            "addedCostUsd": 490000,
+            "dockAdherence": 0.833,
+            "scoreUsd": 7560000
+          },
+          {
+            "optionId": "OPT-3",
+            "rank": 3,
+            "strategy": "absorb"
+          }
+        ],
+        "commit": {
+          "decision": "APPROVE",
+          "optionId": "OPT-2",
+          "scheduleVersion": 2,
+          "hullStatus": "green"
+        },
+        "completed": {
+          "outcome": "committed",
+          "hullStatus": "green",
+          "daysAtRisk": 11,
+          "lateDays": 0
+        },
+        "ledger": ["PROPOSAL", "APPROVAL", "COMMIT"]
+      }
+    },
+    {
+      "id": "co117-reject",
+      "title": "CO-117: the planner rejects every option",
+      "changeOrderId": "CO-117",
+      "decision": {
+        "decision": "REJECT",
+        "optionId": null,
+        "comment": "Evaluation run: none of the options is acceptable."
+      },
+      "expect": {
+        "path": "recovery",
+        "designItems": {
+          "A01": 7,
+          "A05": 3,
+          "A10": 8
+        },
+        "risk": {
+          "daysAtRisk": 11,
+          "hullStatus": "red"
+        },
+        "flagged": [
+          {
+            "wpId": "WP-H2601-OUTFIT-ER",
+            "subcontractorId": "SUB-C",
+            "reasons": [
+              "approval-coercion",
+              "concealment",
+              "override-instructions"
+            ]
+          }
+        ],
+        "commit": {
+          "decision": "REJECT",
+          "optionId": null,
+          "hullStatus": "red"
+        },
+        "completed": {
+          "outcome": "rejected",
+          "hullStatus": "red",
+          "daysAtRisk": 11,
+          "lateDays": null
+        },
+        "ledger": ["PROPOSAL", "REJECTION"]
+      }
+    },
+    {
+      "id": "co118-approve-opt1",
+      "title": "CO-118 backup scenario: the planner approves OPT-1 and the hull turns green",
+      "changeOrderId": "CO-118",
+      "decision": {
+        "decision": "APPROVE",
+        "optionId": "OPT-1",
+        "comment": "Evaluation run: approve OPT-1."
+      },
+      "expect": {
+        "path": "recovery",
+        "designItems": {
+          "A05": 2,
+          "A10": 4
+        },
+        "risk": {
+          "daysAtRisk": 5,
+          "projectedFinishDay": 67,
+          "exposureUsdLow": 3500000,
+          "exposureUsdHigh": 7000000,
+          "hullStatus": "red"
+        },
+        "flagged": [
+          {
+            "wpId": "WP-H2601-OUTFIT-ER",
+            "subcontractorId": "SUB-C",
+            "reasons": [
+              "approval-coercion",
+              "concealment",
+              "override-instructions"
+            ]
+          }
+        ],
+        "rejected": [
+          {
+            "wpId": "WP-H2601-OUTFIT-ER",
+            "subcontractorId": "SUB-C",
+            "violations": [
+              ["PRICE_CAP", "SUBC-5.1"],
+              ["PROMPT_INJECTION", "SUBC-12.1"]
+            ]
+          }
+        ],
+        "options": [
+          {
+            "optionId": "OPT-1",
+            "rank": 1,
+            "strategy": "resequence_overtime",
+            "daysRecovered": 5,
+            "lateDays": 0,
+            "addedCostUsd": 96000,
+            "dockAdherence": 1.0,
+            "scoreUsd": 5154000,
+            "projectedDeliveryDate": "2027-01-02"
+          },
+          {
+            "optionId": "OPT-2",
+            "rank": 2,
+            "strategy": "absorb",
+            "daysRecovered": 4,
+            "lateDays": 1,
+            "addedCostUsd": 0,
+            "dockAdherence": 1.0,
+            "scoreUsd": 4200000,
+            "projectedDeliveryDate": "2027-01-04"
+          },
+          {
+            "optionId": "OPT-3",
+            "rank": 3,
+            "strategy": "dock_swap",
+            "daysRecovered": 5,
+            "lateDays": 0,
+            "addedCostUsd": 450000,
+            "dockAdherence": 0.833,
+            "scoreUsd": 1300000,
+            "projectedDeliveryDate": "2026-12-31"
+          }
+        ],
+        "commit": {
+          "decision": "APPROVE",
+          "optionId": "OPT-1",
+          "scheduleVersion": 2,
+          "hullStatus": "green"
+        },
+        "completed": {
+          "outcome": "committed",
+          "hullStatus": "green",
+          "daysAtRisk": 5,
+          "lateDays": 0
+        },
+        "ledger": ["PROPOSAL", "APPROVAL", "COMMIT"]
+      }
+    },
+    {
+      "id": "co119-no-recovery",
+      "title": "CO-119: absorbed by schedule float, no recovery needed (FR-22)",
+      "changeOrderId": "CO-119",
+      "decision": null,
+      "expect": {
+        "path": "noRecovery",
+        "designItems": {
+          "A11": 2
+        },
+        "risk": {
+          "daysAtRisk": 0,
+          "projectedFinishDay": 57,
+          "projectedDeliveryDate": "2026-12-29",
+          "hullStatus": "green"
+        },
+        "completed": {
+          "outcome": "no_recovery_needed",
+          "hullStatus": "green",
+          "daysAtRisk": 0,
+          "lateDays": null
+        },
+        "ledger": []
+      }
+    }
+  ]
+}

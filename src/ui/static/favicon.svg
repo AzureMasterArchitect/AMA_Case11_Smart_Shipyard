@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Smart Shipyard">
+  <rect width="64" height="64" rx="14" fill="#0b2341"/>
+  <path d="M14 38h36l-5 10H19z" fill="#4c8ed9"/>
+  <path d="M24 38V26h14l4 12z" fill="#ffffff"/>
+  <rect x="28" y="18" width="5" height="8" fill="#f0a020"/>
+  <path d="M10 52c4 0 4-2 8-2s4 2 8 2 4-2 8-2 4 2 8 2 4-2 8-2 4 2 6 2" fill="none" stroke="#a9cbef" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

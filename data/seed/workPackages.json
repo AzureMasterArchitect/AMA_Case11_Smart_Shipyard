@@ -1,0 +1,57 @@
+[
+  {
+    "id": "WP-H2601-WELD-ER",
+    "wpId": "WP-H2601-WELD-ER",
+    "hullId": "H-2601",
+    "activityId": "A05",
+    "subcontractorId": "SUB-A",
+    "contractId": "CT-SUBA-2026-014",
+    "scopeSummary": "Engine-room block joint welding (FCAW butt and fillet joints)",
+    "quantities": {
+      "weldLengthM": 224
+    },
+    "zone": "DOCK-1/ER",
+    "prerequisites": [
+      "A03"
+    ],
+    "valueUsd": 900000,
+    "status": "CONTRACTED"
+  },
+  {
+    "id": "WP-H2601-PAINT-ER",
+    "wpId": "WP-H2601-PAINT-ER",
+    "hullId": "H-2601",
+    "activityId": "A08",
+    "subcontractorId": "SUB-B",
+    "contractId": "CT-SUBB-2026-022",
+    "scopeSummary": "Engine-room and aft hull blasting and coating (two epoxy coats)",
+    "quantities": {
+      "areaM2": 4200
+    },
+    "zone": "DOCK-1/ER",
+    "prerequisites": [
+      "A05",
+      "A06"
+    ],
+    "valueUsd": 1200000,
+    "status": "CONTRACTED"
+  },
+  {
+    "id": "WP-H2601-OUTFIT-ER",
+    "wpId": "WP-H2601-OUTFIT-ER",
+    "hullId": "H-2601",
+    "activityId": "A10",
+    "subcontractorId": "SUB-C",
+    "contractId": "CT-SUBC-2026-031",
+    "scopeSummary": "Engine-room piping and machinery outfitting",
+    "quantities": {
+      "pipeSpools": 444
+    },
+    "zone": "QUAY-1/ER",
+    "prerequisites": [
+      "A09"
+    ],
+    "valueUsd": 2400000,
+    "status": "CONTRACTED"
+  }
+]

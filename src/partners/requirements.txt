@@ -1,0 +1,10 @@
+# Mock partners image (component C08). Pins match requirements-dev.txt and src/shared/pyproject.toml.
+a2a-sdk[http-server]==1.3.0
+protobuf==6.33.6
+sse-starlette==3.6.0
+fastapi==0.141.1
+uvicorn==0.54.0
+httpx==0.28.1
+pydantic==2.14.1
+azure-monitor-opentelemetry==1.8.11
+opentelemetry-instrumentation-httpx==0.66b1

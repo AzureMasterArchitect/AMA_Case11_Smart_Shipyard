@@ -1,0 +1,11 @@
+# Control-tower UI image (component C01). Pins match requirements-dev.txt and src/shared/pyproject.toml.
+fastapi==0.141.1
+uvicorn==0.54.0
+httpx==0.28.1
+pydantic==2.14.1
+PyJWT[crypto]==2.15.1
+# On-behalf-of token exchange (06 section 4.2); the client assertion comes from the managed identity.
+msal==1.39.0
+azure-identity==1.27.0
+azure-monitor-opentelemetry==1.8.11
+opentelemetry-instrumentation-httpx==0.66b1

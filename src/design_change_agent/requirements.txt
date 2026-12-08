@@ -1,0 +1,19 @@
+# Design-Change Impact Agent image (component C07). Pins match requirements-dev.txt and src/shared/pyproject.toml.
+a2a-sdk[http-server]==1.3.0
+protobuf==6.33.6
+sse-starlette==3.6.0
+fastapi==0.141.1
+uvicorn==0.54.0
+httpx==0.28.1
+pydantic==2.14.1
+PyJWT[crypto]==2.15.1
+cryptography==50.0.2
+azure-identity==1.27.0
+azure-storage-blob==12.31.0
+# Transport of the async Azure SDK clients (Blob Storage, managed identity credential).
+aiohttp==3.14.5
+agent-framework-core==1.23.0
+agent-framework-openai==1.17.0
+openai==3.41.0
+azure-monitor-opentelemetry==1.8.11
+opentelemetry-instrumentation-httpx==0.66b1

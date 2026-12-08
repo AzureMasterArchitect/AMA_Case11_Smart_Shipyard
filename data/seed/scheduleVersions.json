@@ -1,0 +1,75 @@
+[
+  {
+    "id": "H-2601-v1",
+    "hullId": "H-2601",
+    "version": 1,
+    "createdAt": "2026-11-02T00:00:00Z",
+    "createdBy": "seed",
+    "reason": "Baseline schedule",
+    "runId": null,
+    "proposalId": null,
+    "optionId": null,
+    "activities": [
+      {
+        "activityId": "A01",
+        "startDay": 0,
+        "finishDay": 8
+      },
+      {
+        "activityId": "A02",
+        "startDay": 0,
+        "finishDay": 14
+      },
+      {
+        "activityId": "A03",
+        "startDay": 14,
+        "finishDay": 18
+      },
+      {
+        "activityId": "A04",
+        "startDay": 18,
+        "finishDay": 22
+      },
+      {
+        "activityId": "A05",
+        "startDay": 18,
+        "finishDay": 26
+      },
+      {
+        "activityId": "A06",
+        "startDay": 22,
+        "finishDay": 30
+      },
+      {
+        "activityId": "A07",
+        "startDay": 26,
+        "finishDay": 29
+      },
+      {
+        "activityId": "A08",
+        "startDay": 30,
+        "finishDay": 36
+      },
+      {
+        "activityId": "A09",
+        "startDay": 36,
+        "finishDay": 37
+      },
+      {
+        "activityId": "A10",
+        "startDay": 37,
+        "finishDay": 49
+      },
+      {
+        "activityId": "A11",
+        "startDay": 37,
+        "finishDay": 47
+      },
+      {
+        "activityId": "A12",
+        "startDay": 49,
+        "finishDay": 57
+      }
+    ]
+  }
+]

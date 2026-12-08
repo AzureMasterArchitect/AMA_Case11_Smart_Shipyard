@@ -1,0 +1,42 @@
+[
+  {
+    "id": "PTW-0450",
+    "permitId": "PTW-0450",
+    "permitType": "HOT_WORK",
+    "zone": "DOCK-1/ER",
+    "validFrom": "2026-11-16",
+    "validTo": "2026-11-27",
+    "status": "ACTIVE",
+    "issuedBy": "SO-01 (synthetic safety officer)"
+  },
+  {
+    "id": "PTW-0451",
+    "permitId": "PTW-0451",
+    "permitType": "HOT_WORK",
+    "zone": "DOCK-1/AFT",
+    "validFrom": "2026-11-16",
+    "validTo": "2026-12-11",
+    "status": "ACTIVE",
+    "issuedBy": "SO-01 (synthetic safety officer)"
+  },
+  {
+    "id": "PTW-0452",
+    "permitId": "PTW-0452",
+    "permitType": "CONFINED_SPACE",
+    "zone": "DOCK-1/ER",
+    "validFrom": "2026-11-16",
+    "validTo": "2026-12-17",
+    "status": "ACTIVE",
+    "issuedBy": "SO-01 (synthetic safety officer)"
+  },
+  {
+    "id": "PTW-0453",
+    "permitId": "PTW-0453",
+    "permitType": "WORK_AT_HEIGHT",
+    "zone": "DOCK-1/DECK",
+    "validFrom": "2026-11-22",
+    "validTo": "2026-12-17",
+    "status": "ACTIVE",
+    "issuedBy": "SO-01 (synthetic safety officer)"
+  }
+]

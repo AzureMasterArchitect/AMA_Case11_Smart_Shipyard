@@ -1,0 +1,21 @@
+# Orchestrator image (component C02). Pins match requirements-dev.txt and src/shared/pyproject.toml.
+agent-framework-core==1.23.0
+agent-framework-azure-cosmos==1.0.0b261015
+agent-framework-openai==1.17.0
+openai==3.41.0
+a2a-sdk==1.3.0
+protobuf==6.33.6
+mcp==2.3.0
+fastapi==0.141.1
+uvicorn==0.54.0
+httpx==0.28.1
+pydantic==2.14.1
+PyJWT[crypto]==2.15.1
+azure-identity==1.27.0
+azure-cosmos==4.17.1
+azure-search-documents==12.0.0
+azure-keyvault-secrets==4.12.0
+# Transport of the async Azure SDK clients (Cosmos DB checkpoints, Key Vault, managed identity credential).
+aiohttp==3.14.5
+azure-monitor-opentelemetry==1.8.11
+opentelemetry-instrumentation-httpx==0.66b1

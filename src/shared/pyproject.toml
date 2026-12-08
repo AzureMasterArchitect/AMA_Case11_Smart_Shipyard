@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shipyard-common"
+version = "1.0.0"
+description = "Shared contracts and deterministic planning core for the Case 11 Smart Shipyard demo"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "pydantic==2.14.1",
+  "PyJWT[crypto]==2.15.1",
+]
+
+[project.optional-dependencies]
+solver = ["ortools==9.15.6755"]
+azure = [
+  "azure-identity==1.27.0",
+  "azure-cosmos==4.17.1",
+  "azure-search-documents==12.0.0",
+]
+telemetry = [
+  "azure-monitor-opentelemetry==1.8.11",
+  "opentelemetry-instrumentation-httpx==0.66b1",
+]
+
+[tool.setuptools]
+packages = ["shipyard_common"]
+
+[tool.setuptools.package-data]
+shipyard_common = ["data/*.json"]

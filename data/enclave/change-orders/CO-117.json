@@ -1,0 +1,13 @@
+{
+  "changeOrderId": "CO-117",
+  "hullId": "H-2601",
+  "title": "Dual-fuel (LNG-ready) main engine preparation",
+  "description": "Owner requests LNG-ready preparation: reinforced engine-room blocks E12/E13, additional fuel-gas pipe penetrations and a fuel-gas supply system piping package.",
+  "issuedBy": "Owner technical department (synthetic)",
+  "issuedDate": "2026-11-09",
+  "confidentiality": "CLIENT-CONFIDENTIAL",
+  "designExtracts": [
+    "design-extracts/DX-117-01.json",
+    "design-extracts/DX-117-02.json"
+  ]
+}

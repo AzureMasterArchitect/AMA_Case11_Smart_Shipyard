@@ -1,0 +1,18 @@
+[
+  {
+    "id": "MES-H-2601-A01",
+    "hullId": "H-2601",
+    "activityId": "A01",
+    "percentComplete": 85,
+    "asOf": "2026-11-09",
+    "source": "Simulated MES"
+  },
+  {
+    "id": "MES-H-2601-A02",
+    "hullId": "H-2601",
+    "activityId": "A02",
+    "percentComplete": 50,
+    "asOf": "2026-11-09",
+    "source": "Simulated MES"
+  }
+]

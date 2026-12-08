@@ -1,0 +1,16 @@
+{
+  "extractId": "DX-119-01",
+  "changeOrderId": "CO-119",
+  "hullId": "H-2601",
+  "drawing": "DH-ARR-DECKC-revD",
+  "source": "Synthetic PLM extract",
+  "confidentiality": "CLIENT-CONFIDENTIAL",
+  "changes": [
+    {
+      "workType": "DECKHOUSE_OUTFITTING",
+      "quantity": 24,
+      "unit": "cabin-units",
+      "description": "Cabin modules and joinery"
+    }
+  ]
+}

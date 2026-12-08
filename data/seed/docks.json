@@ -1,0 +1,86 @@
+[
+  {
+    "id": "DOCK-1",
+    "dockId": "DOCK-1",
+    "kind": "DRY_DOCK",
+    "bookings": [
+      {
+        "bookingId": "BK-01",
+        "hullId": "H-2601",
+        "purpose": "Block erection to float-out",
+        "startDay": -30,
+        "finishDay": 40
+      },
+      {
+        "bookingId": "BK-02",
+        "hullId": "H-2603",
+        "purpose": "Keel laying and block erection",
+        "startDay": 40,
+        "finishDay": 100
+      }
+    ]
+  },
+  {
+    "id": "DOCK-2",
+    "dockId": "DOCK-2",
+    "kind": "DRY_DOCK",
+    "bookings": [
+      {
+        "bookingId": "BK-03",
+        "hullId": "H-2602",
+        "purpose": "Block erection to float-out",
+        "startDay": -25,
+        "finishDay": 38
+      },
+      {
+        "bookingId": "BK-04",
+        "hullId": "H-2605",
+        "purpose": "Keel laying and block erection",
+        "startDay": 105,
+        "finishDay": 165
+      }
+    ]
+  },
+  {
+    "id": "QUAY-1",
+    "dockId": "QUAY-1",
+    "kind": "QUAY",
+    "bookings": [
+      {
+        "bookingId": "BK-05",
+        "hullId": "H-2600",
+        "purpose": "Outfitting and sea trials",
+        "startDay": -15,
+        "finishDay": 30
+      },
+      {
+        "bookingId": "BK-06",
+        "hullId": "H-2601",
+        "purpose": "Outfitting, commissioning and sea trials",
+        "startDay": 40,
+        "finishDay": 75
+      }
+    ]
+  },
+  {
+    "id": "QUAY-2",
+    "dockId": "QUAY-2",
+    "kind": "QUAY",
+    "bookings": [
+      {
+        "bookingId": "BK-07",
+        "hullId": "H-2602",
+        "purpose": "Outfitting and sea trials",
+        "startDay": 38,
+        "finishDay": 70
+      },
+      {
+        "bookingId": "BK-08",
+        "hullId": "H-2604",
+        "purpose": "Outfitting and sea trials",
+        "startDay": 72,
+        "finishDay": 110
+      }
+    ]
+  }
+]

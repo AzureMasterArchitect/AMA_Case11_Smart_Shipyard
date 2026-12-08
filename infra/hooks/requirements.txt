@@ -1,0 +1,6 @@
+# Packages of the azd hooks (Specification/08-infrastructure.md §10.2). azd installs them into infra/hooks/hooks_env
+# before it runs a Python hook. No Azure CLI is needed (DEP-03). Cosmos DB, SQL and the enclave storage are seeded by
+# the data seeding jobs with their managed identities (src/data_seed/requirements.txt).
+azure-identity==1.27.0
+azure-search-documents==12.0.0
+httpx==0.28.1

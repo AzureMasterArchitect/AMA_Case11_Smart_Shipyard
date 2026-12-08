@@ -1,0 +1,75 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+# Smart Shipyard (Case 11) azd template (Specification/08-infrastructure.md §10).
+# `azd up` provisions infra/main.bicep, creates the AI Search index (infra/hooks/postprovision.py), deploys all services
+# and seeds Cosmos DB, the SQL ledger and the enclave storage with the data seeding jobs (infra/hooks/postdeploy.py).
+
+name: smart-shipyard-case11
+metadata:
+  template: smart-shipyard-case11@1.0.0
+requiredVersions:
+  azd: ">= 1.25.0"
+infra:
+  provider: bicep
+  path: infra
+  module: main
+services:
+  ui:
+    project: ./src/ui
+    language: python
+    host: containerapp
+    docker: { path: ./Dockerfile, context: ../.., remoteBuild: true }
+  orchestrator:
+    project: ./src/orchestrator
+    language: python
+    host: containerapp
+    docker: { path: ./Dockerfile, context: ../.., remoteBuild: true }
+  solver:
+    project: ./src/solver
+    language: python
+    host: containerapp
+    docker: { path: ./Dockerfile, context: ../.., remoteBuild: true }
+  design-agent:
+    project: ./src/design_change_agent
+    language: python
+    host: containerapp
+    resourceGroup: ${AZURE_ENCLAVE_RESOURCE_GROUP}
+    docker: { path: ./Dockerfile, context: ../.., remoteBuild: true }
+  partners:
+    project: ./src/partners
+    language: python
+    host: containerapp
+    resourceGroup: ${AZURE_PARTNERS_RESOURCE_GROUP}
+    docker: { path: ./Dockerfile, context: ../.., remoteBuild: true }
+  data-seed:
+    project: ./src/data_seed
+    language: python
+    host: containerapp
+    docker: { path: ./Dockerfile, context: ../.., remoteBuild: true }
+    hooks:
+      postdeploy:
+        run: ../../infra/hooks/postdeploy.py
+  yard-tools:
+    project: ./src/yard_tools
+    language: python
+    host: function
+    remoteBuild: true
+    hooks:
+      prepackage:
+        posix: { shell: sh, run: python3 ../../scripts/vendor_shared.py }
+        windows: { shell: pwsh, run: python ../../scripts/vendor_shared.py }
+  commit-api:
+    project: ./src/commit_api
+    language: python
+    host: function
+    remoteBuild: true
+    hooks:
+      prepackage:
+        posix: { shell: sh, run: python3 ../../scripts/vendor_shared.py --with-seed }
+        windows: { shell: pwsh, run: python ../../scripts/vendor_shared.py --with-seed }
+hooks:
+  preprovision:
+    run: infra/hooks/preprovision.py
+  postprovision:
+    run: infra/hooks/postprovision.py
+  postdown:
+    run: infra/hooks/postdown.py

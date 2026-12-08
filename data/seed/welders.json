@@ -1,0 +1,172 @@
+[
+  {
+    "id": "W-001",
+    "welderId": "W-001",
+    "crew": "HW-CREW-1",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-002",
+    "welderId": "W-002",
+    "crew": "HW-CREW-1",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-003",
+    "welderId": "W-003",
+    "crew": "HW-CREW-1",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-004",
+    "welderId": "W-004",
+    "crew": "HW-CREW-1",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-005",
+    "welderId": "W-005",
+    "crew": "HW-CREW-1",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-006",
+    "welderId": "W-006",
+    "crew": "HW-CREW-1",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-007",
+    "welderId": "W-007",
+    "crew": "HW-CREW-2",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-008",
+    "welderId": "W-008",
+    "crew": "HW-CREW-2",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-009",
+    "welderId": "W-009",
+    "crew": "HW-CREW-2",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": []
+  },
+  {
+    "id": "W-010",
+    "welderId": "W-010",
+    "crew": "HW-CREW-2",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": [
+      {
+        "fromDate": "2026-11-29",
+        "toDate": "2026-12-04",
+        "reason": "Recertification course"
+      }
+    ]
+  },
+  {
+    "id": "W-011",
+    "welderId": "W-011",
+    "crew": "HW-CREW-2",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": [
+      {
+        "fromDate": "2026-11-29",
+        "toDate": "2026-12-04",
+        "reason": "Recertification course"
+      }
+    ]
+  },
+  {
+    "id": "W-012",
+    "welderId": "W-012",
+    "crew": "HW-CREW-2",
+    "certifications": [
+      "ISO 9606-1 FCAW",
+      "ISO 9606-1 SMAW"
+    ],
+    "hotWorkCertified": true,
+    "unavailable": [
+      {
+        "fromDate": "2026-11-29",
+        "toDate": "2026-12-04",
+        "reason": "Recertification course"
+      }
+    ]
+  },
+  {
+    "id": "W-013",
+    "welderId": "W-013",
+    "crew": "TRAINEES",
+    "certifications": [
+      "Trainee"
+    ],
+    "hotWorkCertified": false,
+    "unavailable": []
+  },
+  {
+    "id": "W-014",
+    "welderId": "W-014",
+    "crew": "TRAINEES",
+    "certifications": [
+      "Trainee"
+    ],
+    "hotWorkCertified": false,
+    "unavailable": []
+  }
+]

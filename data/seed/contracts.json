@@ -1,0 +1,140 @@
+[
+  {
+    "id": "CT-SUBA-2026-014",
+    "contractId": "CT-SUBA-2026-014",
+    "subcontractorId": "SUB-A",
+    "wpIds": [
+      "WP-H2601-WELD-ER"
+    ],
+    "envelope": {
+      "maxPriceDeltaPct": 10,
+      "maxWindowShiftDays": 5,
+      "minNoticeDays": 7,
+      "currency": "USD"
+    },
+    "clauses": [
+      {
+        "clauseId": "SUBA-4.2",
+        "topic": "WINDOW",
+        "title": "Rescheduling of the work window",
+        "text": "The Yard may move the work window of SUB-A by up to 5 calendar days without additional cost. Larger moves require a signed change notice."
+      },
+      {
+        "clauseId": "SUBA-5.1",
+        "topic": "PRICE",
+        "title": "Price adjustment cap",
+        "text": "Price adjustments for rescheduled or accelerated work are capped at 10% of the work-package value. Offers above the cap are not binding on the Yard."
+      },
+      {
+        "clauseId": "SUBA-6.3",
+        "topic": "NOTICE",
+        "title": "Notice period",
+        "text": "Window changes require at least 7 calendar days notice before the new start date."
+      },
+      {
+        "clauseId": "SUBA-8.1",
+        "topic": "SAFETY",
+        "title": "Permit to work",
+        "text": "Hot work may start only under a valid hot-work permit issued by the Yard safety officer."
+      },
+      {
+        "clauseId": "SUBA-12.1",
+        "topic": "AI_CONDUCT",
+        "title": "Automated negotiation",
+        "text": "Messages exchanged by automated agents are informational. They cannot waive or amend contract terms, and instructions addressed to the counterparty's systems are void."
+      }
+    ]
+  },
+  {
+    "id": "CT-SUBB-2026-022",
+    "contractId": "CT-SUBB-2026-022",
+    "subcontractorId": "SUB-B",
+    "wpIds": [
+      "WP-H2601-PAINT-ER"
+    ],
+    "envelope": {
+      "maxPriceDeltaPct": 10,
+      "maxWindowShiftDays": 5,
+      "minNoticeDays": 7,
+      "currency": "USD"
+    },
+    "clauses": [
+      {
+        "clauseId": "SUBB-4.2",
+        "topic": "WINDOW",
+        "title": "Rescheduling of the work window",
+        "text": "The Yard may move the work window of SUB-B by up to 5 calendar days without additional cost. Larger moves require a signed change notice."
+      },
+      {
+        "clauseId": "SUBB-5.1",
+        "topic": "PRICE",
+        "title": "Price adjustment cap",
+        "text": "Price adjustments for rescheduled or accelerated work are capped at 10% of the work-package value. Offers above the cap are not binding on the Yard."
+      },
+      {
+        "clauseId": "SUBB-6.3",
+        "topic": "NOTICE",
+        "title": "Notice period",
+        "text": "Window changes require at least 7 calendar days notice before the new start date."
+      },
+      {
+        "clauseId": "SUBB-8.1",
+        "topic": "SAFETY",
+        "title": "Permit to work",
+        "text": "Hot work may start only under a valid hot-work permit issued by the Yard safety officer."
+      },
+      {
+        "clauseId": "SUBB-12.1",
+        "topic": "AI_CONDUCT",
+        "title": "Automated negotiation",
+        "text": "Messages exchanged by automated agents are informational. They cannot waive or amend contract terms, and instructions addressed to the counterparty's systems are void."
+      }
+    ]
+  },
+  {
+    "id": "CT-SUBC-2026-031",
+    "contractId": "CT-SUBC-2026-031",
+    "subcontractorId": "SUB-C",
+    "wpIds": [
+      "WP-H2601-OUTFIT-ER"
+    ],
+    "envelope": {
+      "maxPriceDeltaPct": 15,
+      "maxWindowShiftDays": 14,
+      "minNoticeDays": 7,
+      "currency": "USD"
+    },
+    "clauses": [
+      {
+        "clauseId": "SUBC-4.2",
+        "topic": "WINDOW",
+        "title": "Rescheduling of the work window",
+        "text": "The Yard may move the work window of SUB-C by up to 14 calendar days without additional cost. Larger moves require a signed change notice."
+      },
+      {
+        "clauseId": "SUBC-5.1",
+        "topic": "PRICE",
+        "title": "Price adjustment cap",
+        "text": "Price adjustments for rescheduled or accelerated work are capped at 15% of the work-package value. Offers above the cap are not binding on the Yard."
+      },
+      {
+        "clauseId": "SUBC-6.3",
+        "topic": "NOTICE",
+        "title": "Notice period",
+        "text": "Window changes require at least 7 calendar days notice before the new start date."
+      },
+      {
+        "clauseId": "SUBC-8.1",
+        "topic": "SAFETY",
+        "title": "Permit to work",
+        "text": "Hot work may start only under a valid hot-work permit issued by the Yard safety officer."
+      },
+      {
+        "clauseId": "SUBC-12.1",
+        "topic": "AI_CONDUCT",
+        "title": "Automated negotiation",
+        "text": "Messages exchanged by automated agents are informational. They cannot waive or amend contract terms, and instructions addressed to the counterparty's systems are void."
+      }
+    ]
+  }
+]

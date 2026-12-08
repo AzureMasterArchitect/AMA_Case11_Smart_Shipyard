@@ -1,0 +1,12 @@
+{
+  "description": "Partner boundary allowlist (SEC-06). Enforced by API Management (infra/modules/tower/apim.bicep loads this file) and mirrored by shipyard_common.allowlist for unit tests. Change both together.",
+  "jsonRpcFields": ["jsonrpc", "id", "method", "params"],
+  "jsonRpcMethods": ["SendMessage", "GetTask"],
+  "paramsFields": ["message", "configuration", "id", "historyLength"],
+  "messageFields": ["messageId", "contextId", "taskId", "role", "parts"],
+  "partFields": ["data", "mediaType"],
+  "workPackageRequestFields": ["wpId", "scopeSummary", "window", "quantities", "zone", "prerequisites", "status"],
+  "windowFields": ["start", "finish"],
+  "quantityKeys": ["weldLengthM", "areaM2", "pipeSpools"],
+  "maxBodyBytes": 16384
+}

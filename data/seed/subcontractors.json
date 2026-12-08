@@ -1,0 +1,23 @@
+[
+  {
+    "id": "SUB-A",
+    "subcontractorId": "SUB-A",
+    "name": "Aoba Marine Welding (synthetic)",
+    "trade": "Welding",
+    "partnerKey": "welding"
+  },
+  {
+    "id": "SUB-B",
+    "subcontractorId": "SUB-B",
+    "name": "Minato Coatings (synthetic)",
+    "trade": "Painting",
+    "partnerKey": "painting"
+  },
+  {
+    "id": "SUB-C",
+    "subcontractorId": "SUB-C",
+    "name": "Seto Outfitting Works (synthetic)",
+    "trade": "Outfitting",
+    "partnerKey": "outfitting"
+  }
+]

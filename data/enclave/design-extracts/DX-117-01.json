@@ -1,0 +1,22 @@
+{
+  "extractId": "DX-117-01",
+  "changeOrderId": "CO-117",
+  "hullId": "H-2601",
+  "drawing": "ER-STR-E12-E13-revC",
+  "source": "Synthetic PLM extract",
+  "confidentiality": "CLIENT-CONFIDENTIAL",
+  "changes": [
+    {
+      "workType": "BLOCK_FABRICATION",
+      "quantity": 45.5,
+      "unit": "t",
+      "description": "Additional stiffening and insert plates in blocks E12/E13"
+    },
+    {
+      "workType": "JOINT_WELDING",
+      "quantity": 84,
+      "unit": "m",
+      "description": "Additional butt welds at fuel-gas penetrations"
+    }
+  ]
+}

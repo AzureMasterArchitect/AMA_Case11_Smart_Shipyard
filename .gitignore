@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Local environment and runtime state
+.env
+.local/
+
+# azd environments and Python hook virtual environments
+.azure/
+**/hooks_env/
+**/.python_packages/
+
+# Shared code and seed data vendored into the function apps by scripts/vendor_shared.py
+src/yard_tools/shipyard_common/
+src/yard_tools/data/
+src/commit_api/shipyard_common/
+src/commit_api/data/
+local.settings.json
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,48 @@
+# Repository-wide tool configuration. Services keep their own pinned requirements.txt (CON-05).
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = [
+  ".local",
+  "**/.python_packages",
+  "**/hooks_env",
+  "**/.venv",
+  # Copies vendored by scripts/vendor_shared.py before packaging Function apps (gitignored).
+  "src/yard_tools/shipyard_common",
+  "src/commit_api/shipyard_common",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC"]
+ignore = ["S101", "S311", "B008"]
+
+[tool.ruff.format]
+# Python snippets in Markdown (specifications, README) are illustrative and keep their layout.
+exclude = ["*.md"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "B"]
+"evals/**" = ["S"]
+"scripts/**" = ["S603", "S607"]
+"scripts/generate_seed_data.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [
+  "src/shared",
+  "src/orchestrator",
+  "src/design_change_agent",
+  "src/partners",
+  "src/solver",
+  "src/yard_tools",
+  "src/commit_api",
+  "src/ui",
+  "src/data_seed",
+  ".",
+]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = [
+  "azure: needs a deployed environment (VAL-C*); skipped unless SHIPYARD_E2E=1",
+]
+addopts = "-q --import-mode=importlib"

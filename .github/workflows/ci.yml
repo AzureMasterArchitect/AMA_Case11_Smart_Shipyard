@@ -1,0 +1,75 @@
+# Continuous integration without Azure credentials (NFR-07, DEP-02, NFR-09, CON-07).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Lint, tests and traceability
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LLM_MODE: offline
+      DATA_BACKEND: local
+      PIP_DISABLE_PIP_VERSION_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: |
+            requirements-dev.txt
+            src/shared/pyproject.toml
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Ruff
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Unit and integration tests
+        run: python -m pytest
+      - name: Requirement traceability
+        run: python scripts/spec_traceability.py --strict --json .local/ci/traceability.json
+      - name: Evaluation set (offline, in-process)
+        run: python -m evals.run_evals --out .local/ci/evals
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ci-reports
+          path: .local/ci
+          if-no-files-found: ignore
+
+  bicep:
+    name: Bicep build and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BICEP_VERSION: v0.48.1
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install the Bicep CLI
+        run: |
+          curl -fsSLo bicep "https://github.com/Azure/bicep/releases/download/${BICEP_VERSION}/bicep-linux-x64"
+          chmod +x bicep
+          sudo mv bicep /usr/local/bin/bicep
+          bicep --version
+      - name: Build
+        run: bicep build infra/main.bicep --stdout > /dev/null
+      - name: Lint
+        run: bicep lint infra/main.bicep

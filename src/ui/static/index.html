@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Smart Shipyard Control Tower</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script type="module" src="/js/main.js"></script>
+  </head>
+  <body>
+    <div id="boot" class="boot" role="status">
+      <div class="boot-card">
+        <img src="/favicon.svg" alt="" width="40" height="40" />
+        <p id="boot-message">Loading the control tower…</p>
+      </div>
+    </div>
+
+    <div id="signin" class="boot" hidden>
+      <div class="boot-card signin-card">
+        <img src="/favicon.svg" alt="" width="48" height="48" />
+        <h1>Smart Shipyard Control Tower</h1>
+        <p>Sign in with your Microsoft Entra ID account. Planners start runs and approve recovery plans; safety officers issue permits to work.</p>
+        <button id="signin-button" type="button" class="btn btn-primary btn-large">Sign in with Microsoft</button>
+        <p id="signin-error" class="inline-error" hidden></p>
+      </div>
+    </div>
+
+    <div id="app" class="app" hidden>
+      <header class="topbar">
+        <div class="brand">
+          <img src="/favicon.svg" alt="" width="28" height="28" />
+          <div>
+            <div class="brand-name">Smart Shipyard Control Tower</div>
+            <div class="brand-sub">Design-change recovery · multi-agent replanning</div>
+          </div>
+        </div>
+        <div id="hull-chip" class="hull-chip" aria-live="polite"></div>
+        <div class="user">
+          <span id="auth-badge" class="tag tag-warning" hidden>Dev auth</span>
+          <span id="user-roles" class="roles"></span>
+          <span id="user-name" class="user-name"></span>
+          <button id="signout-button" type="button" class="btn btn-small btn-ghost" hidden>Sign out</button>
+        </div>
+      </header>
+
+      <nav id="stages" class="stage-strip" aria-label="Run stages"></nav>
+
+      <main class="layout">
+        <aside class="col col-left" aria-label="Presenter controls and hull status">
+          <section class="card" aria-labelledby="presenter-title">
+            <header class="card-head"><h2 id="presenter-title">Presenter</h2></header>
+            <fieldset class="co-picker">
+              <legend>Change order</legend>
+              <div id="co-picker" class="co-options"></div>
+            </fieldset>
+            <button id="start-button" type="button" class="btn btn-primary btn-block">Start run</button>
+            <p id="start-hint" class="muted small" hidden></p>
+            <div id="run-meta" class="run-meta-wrap"></div>
+            <div class="button-row">
+              <button id="warmup-button" type="button" class="btn btn-small">Warm up</button>
+              <button id="reset-button" type="button" class="btn btn-small btn-danger-outline">Reset demo</button>
+            </div>
+          </section>
+
+          <section class="card" aria-labelledby="hull-title">
+            <header class="card-head"><h2 id="hull-title">Hull</h2></header>
+            <div id="hull-card" class="hull-card"></div>
+          </section>
+
+          <section class="card" aria-labelledby="warmup-title">
+            <header class="card-head"><h2 id="warmup-title">Warm-up</h2></header>
+            <div id="warmup-panel"></div>
+          </section>
+        </aside>
+
+        <section class="col col-center" aria-label="Schedule, options and ledger">
+          <section class="card" aria-labelledby="timeline-title">
+            <header class="card-head">
+              <h2 id="timeline-title">Hull timeline</h2>
+              <button id="yard-refresh" type="button" class="btn btn-small btn-ghost">Refresh</button>
+            </header>
+            <div id="gantt" class="gantt"></div>
+            <div id="gantt-legend" class="legend"></div>
+          </section>
+
+          <section id="options-card" class="card" aria-labelledby="options-title">
+            <header class="card-head">
+              <h2 id="options-title">Ranked recovery options</h2>
+              <span id="options-status" class="tag" hidden></span>
+            </header>
+            <div id="options"></div>
+          </section>
+
+          <section class="card" aria-labelledby="ledger-title">
+            <header class="card-head"><h2 id="ledger-title">Decision ledger</h2></header>
+            <div id="ledger"></div>
+          </section>
+
+          <section id="permits-card" class="card" aria-labelledby="permits-title">
+            <header class="card-head"><h2 id="permits-title">Permits to work</h2></header>
+            <div id="permits"></div>
+          </section>
+        </section>
+
+        <aside class="col col-right" aria-label="Agent activity">
+          <section class="card feed-card" aria-labelledby="feed-title">
+            <header class="card-head">
+              <h2 id="feed-title">Agent activity</h2>
+              <span id="stream-status" class="stream-status" hidden></span>
+              <label class="toggle"><input id="show-tools" type="checkbox" checked /> Tool calls</label>
+            </header>
+            <div id="feed" class="feed" aria-live="polite"></div>
+          </section>
+        </aside>
+      </main>
+    </div>
+
+    <dialog id="decision-dialog" class="dialog" aria-labelledby="decision-title">
+      <form method="dialog">
+        <h2 id="decision-title">Approve option</h2>
+        <p id="decision-summary"></p>
+        <ul id="decision-preconditions" class="preconditions"></ul>
+        <label for="decision-comment">Comment (optional)</label>
+        <textarea id="decision-comment" maxlength="500" rows="3" placeholder="Visible in the ledger"></textarea>
+        <p class="muted small">The decision is committed with your identity (on-behalf-of token) and recorded in the Azure SQL ledger table.</p>
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" class="btn">Cancel</button>
+          <button id="decision-confirm" type="submit" value="confirm" class="btn btn-primary">Confirm</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="reset-dialog" class="dialog" aria-labelledby="reset-title">
+      <form method="dialog">
+        <h2 id="reset-title">Reset demo data?</h2>
+        <p>Restores hull, activities, docks, permits and the other operational data from the seed. Proposals, runs, checkpoints and ledger rows are kept.</p>
+        <div class="dialog-actions">
+          <button type="submit" value="cancel" class="btn">Cancel</button>
+          <button type="submit" value="confirm" class="btn btn-danger">Reset</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+  </body>
+</html>

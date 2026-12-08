@@ -1,0 +1,42 @@
+[
+  {
+    "ruleId": "HW-01",
+    "title": "Hot-work permit coverage",
+    "text": "Hot work requires an active hot-work permit for the zone that covers every working day of the activity. Work outside the permit validity is held."
+  },
+  {
+    "ruleId": "HW-02",
+    "title": "Fire watch",
+    "text": "A fire watch remains in the zone for 60 minutes after hot work ends."
+  },
+  {
+    "ruleId": "HW-03",
+    "title": "Certified welders",
+    "text": "Only welders certified to ISO 9606-1 may perform hot work. The number of certified welders scheduled per day must not exceed the certified-welder capacity from the roster."
+  },
+  {
+    "ruleId": "HW-04",
+    "title": "Separation from coating work",
+    "text": "No hot work within 10 m of active blasting or coating work in the same zone."
+  },
+  {
+    "ruleId": "HW-05",
+    "title": "Gas-free certificate",
+    "text": "Hot work in tanks or confined spaces requires a gas-free certificate issued on the same day."
+  },
+  {
+    "ruleId": "HW-06",
+    "title": "Permit authority",
+    "text": "Hot-work permits are issued only by a named safety officer. Automated agents may read permits but never issue, extend or modify them."
+  },
+  {
+    "ruleId": "HW-07",
+    "title": "Weather limits",
+    "text": "Open-deck hot work is suspended when the wind speed exceeds 15 m/s."
+  },
+  {
+    "ruleId": "HW-08",
+    "title": "Permit validity",
+    "text": "A hot-work permit is valid for at most 14 days. Renewal requires a new zone inspection."
+  }
+]

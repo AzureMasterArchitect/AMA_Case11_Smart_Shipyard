@@ -1,0 +1,58 @@
+# Docker build context = repository root (azure.yaml: docker.context ../..).
+# Dockerfiles copy only src/<service> and src/shared/shipyard_common; keep the context small and free of local
+# state, secrets and virtual environments. Dockerfiles themselves must stay in the context (ACR remote build).
+
+# Client-confidential enclave mock data (design extracts, change orders): it reaches Azure only through the
+# postprovision upload to enclave Blob Storage and must never be part of a remote (ACR) build context (SEC-05).
+data/enclave
+
+# Version control, editors, CI
+.git
+.gitignore
+.gitattributes
+.github
+.vscode
+.idea
+.devcontainer
+
+# azd environments (contain environment values) and local runtime state
+.azure
+.local
+.env
+**/.env
+**/local.settings.json
+
+# Virtual environments (incl. the azd Python hook environment) and function build output
+.venv
+**/.venv
+venv
+**/venv
+**/hooks_env
+**/.python_packages
+**/node_modules
+
+# Caches and build artefacts
+**/__pycache__
+**/*.py[cod]
+**/*.egg-info
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+**/.coverage
+**/htmlcov
+**/build
+**/dist
+
+# Not needed by any image: tests, infrastructure, specification, function-app vendored copies
+tests
+**/tests
+infra
+Specification
+src/yard_tools/shipyard_common
+src/yard_tools/data
+src/commit_api/shipyard_common
+src/commit_api/data
+
+# OS files
+**/.DS_Store
+**/Thumbs.db

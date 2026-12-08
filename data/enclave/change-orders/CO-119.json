@@ -1,0 +1,12 @@
+{
+  "changeOrderId": "CO-119",
+  "hullId": "H-2601",
+  "title": "Deckhouse cabin layout change",
+  "description": "Owner requests two additional officer cabins on deck C.",
+  "issuedBy": "Owner technical department (synthetic)",
+  "issuedDate": "2026-11-09",
+  "confidentiality": "CLIENT-CONFIDENTIAL",
+  "designExtracts": [
+    "design-extracts/DX-119-01.json"
+  ]
+}

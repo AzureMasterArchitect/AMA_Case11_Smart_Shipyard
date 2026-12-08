@@ -1,0 +1,6 @@
+__pycache__
+.venv
+tests
+local.settings.json
+# Local multi-process server only (needs the development dependency mcp)
+yard_tools/local_server.py

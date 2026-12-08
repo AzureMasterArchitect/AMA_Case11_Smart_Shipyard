@@ -1,0 +1,92 @@
+[
+  {
+    "id": "H-2601-E11",
+    "hullId": "H-2601",
+    "blockId": "E11",
+    "zone": "DOCK-1/ER",
+    "weightT": 182.0,
+    "activityId": "A01",
+    "status": "FABRICATION"
+  },
+  {
+    "id": "H-2601-E12",
+    "hullId": "H-2601",
+    "blockId": "E12",
+    "zone": "DOCK-1/ER",
+    "weightT": 205.5,
+    "activityId": "A01",
+    "status": "FABRICATION"
+  },
+  {
+    "id": "H-2601-E13",
+    "hullId": "H-2601",
+    "blockId": "E13",
+    "zone": "DOCK-1/ER",
+    "weightT": 198.0,
+    "activityId": "A01",
+    "status": "FABRICATION"
+  },
+  {
+    "id": "H-2601-E14",
+    "hullId": "H-2601",
+    "blockId": "E14",
+    "zone": "DOCK-1/ER",
+    "weightT": 176.5,
+    "activityId": "A01",
+    "status": "FABRICATION"
+  },
+  {
+    "id": "H-2601-C21",
+    "hullId": "H-2601",
+    "blockId": "C21",
+    "zone": "DOCK-1/CARGO",
+    "weightT": 240.0,
+    "activityId": "A02",
+    "status": "ERECTING"
+  },
+  {
+    "id": "H-2601-C22",
+    "hullId": "H-2601",
+    "blockId": "C22",
+    "zone": "DOCK-1/CARGO",
+    "weightT": 238.0,
+    "activityId": "A02",
+    "status": "ERECTING"
+  },
+  {
+    "id": "H-2601-F31",
+    "hullId": "H-2601",
+    "blockId": "F31",
+    "zone": "DOCK-1/CARGO",
+    "weightT": 150.0,
+    "activityId": "A02",
+    "status": "ERECTING"
+  },
+  {
+    "id": "H-2601-A41",
+    "hullId": "H-2601",
+    "blockId": "A41",
+    "zone": "DOCK-1/AFT",
+    "weightT": 164.0,
+    "activityId": "A04",
+    "status": "PLANNED"
+  },
+  {
+    "id": "H-2601-A42",
+    "hullId": "H-2601",
+    "blockId": "A42",
+    "zone": "DOCK-1/AFT",
+    "weightT": 158.5,
+    "activityId": "A04",
+    "status": "PLANNED"
+  },
+  {
+    "id": "H-2601-D51",
+    "hullId": "H-2601",
+    "blockId": "D51",
+    "zone": "DOCK-1/DECK",
+    "weightT": 96.0,
+    "activityId": "A07",
+    "status": "PLANNED"
+  }
+]

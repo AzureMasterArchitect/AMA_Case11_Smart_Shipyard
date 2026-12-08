@@ -1,0 +1,102 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "environmentName": {
+      "value": "${AZURE_ENV_NAME}"
+    },
+    "location": {
+      "value": "${AZURE_LOCATION}"
+    },
+    "principalId": {
+      "value": "${AZURE_PRINCIPAL_ID}"
+    },
+    "principalType": {
+      "value": "${AZURE_PRINCIPAL_TYPE=User}"
+    },
+    "llmMode": {
+      "value": "${LLM_MODE=online}"
+    },
+    "entraMode": {
+      "value": "${ENTRA_MODE=create}"
+    },
+    "existingApiClientId": {
+      "value": "${EXISTING_API_CLIENT_ID=}"
+    },
+    "existingUiClientId": {
+      "value": "${EXISTING_UI_CLIENT_ID=}"
+    },
+    "existingEnclaveClientId": {
+      "value": "${EXISTING_ENCLAVE_CLIENT_ID=}"
+    },
+    "existingToolsClientId": {
+      "value": "${EXISTING_TOOLS_CLIENT_ID=}"
+    },
+    "existingPartnersClientId": {
+      "value": "${EXISTING_PARTNERS_CLIENT_ID=}"
+    },
+    "existingApiAppIdUri": {
+      "value": "${EXISTING_API_APP_ID_URI=}"
+    },
+    "existingUiAppIdUri": {
+      "value": "${EXISTING_UI_APP_ID_URI=}"
+    },
+    "existingEnclaveAppIdUri": {
+      "value": "${EXISTING_ENCLAVE_APP_ID_URI=}"
+    },
+    "existingToolsAppIdUri": {
+      "value": "${EXISTING_TOOLS_APP_ID_URI=}"
+    },
+    "existingPartnersAppIdUri": {
+      "value": "${EXISTING_PARTNERS_APP_ID_URI=}"
+    },
+    "grantAdminConsent": {
+      "value": "${GRANT_ADMIN_CONSENT=false}"
+    },
+    "reasoningModelName": {
+      "value": "${REASONING_MODEL_NAME=gpt-6.1-sol}"
+    },
+    "reasoningModelVersion": {
+      "value": "${REASONING_MODEL_VERSION=2026-09-29}"
+    },
+    "reasoningModelCapacity": {
+      "value": "${REASONING_MODEL_CAPACITY=10}"
+    },
+    "smallModelName": {
+      "value": "${SMALL_MODEL_NAME=gpt-6-luna}"
+    },
+    "smallModelVersion": {
+      "value": "${SMALL_MODEL_VERSION=2026-09-22}"
+    },
+    "smallModelCapacity": {
+      "value": "${SMALL_MODEL_CAPACITY=30}"
+    },
+    "enclaveModelCapacity": {
+      "value": "${ENCLAVE_MODEL_CAPACITY=10}"
+    },
+    "modelSkuName": {
+      "value": "${MODEL_SKU_NAME=GlobalStandard}"
+    },
+    "apimPublisherEmail": {
+      "value": "${APIM_PUBLISHER_EMAIL=noreply@example.com}"
+    },
+    "uiExists": {
+      "value": "${SERVICE_UI_RESOURCE_EXISTS=false}"
+    },
+    "orchestratorExists": {
+      "value": "${SERVICE_ORCHESTRATOR_RESOURCE_EXISTS=false}"
+    },
+    "solverExists": {
+      "value": "${SERVICE_SOLVER_RESOURCE_EXISTS=false}"
+    },
+    "designAgentExists": {
+      "value": "${SERVICE_DESIGN_AGENT_RESOURCE_EXISTS=false}"
+    },
+    "partnersExists": {
+      "value": "${SERVICE_PARTNERS_RESOURCE_EXISTS=false}"
+    },
+    "dataSeedExists": {
+      "value": "${SERVICE_DATA_SEED_RESOURCE_EXISTS=false}"
+    }
+  }
+}

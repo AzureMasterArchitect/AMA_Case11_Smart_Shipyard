@@ -1,0 +1,7 @@
+# Constraint solver image (component C09). Pins match requirements-dev.txt and src/shared/pyproject.toml.
+fastapi==0.141.1
+uvicorn==0.54.0
+pydantic==2.14.1
+ortools==9.15.6755
+azure-monitor-opentelemetry==1.8.11
+opentelemetry-instrumentation-httpx==0.66b1
