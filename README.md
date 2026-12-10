@@ -422,4 +422,4 @@ Icons come from the Azure icon library built into draw.io. On-premises systems a
 - [What is Azure IoT Operations?](https://learn.microsoft.com/en-us/azure/iot-operations/overview-iot-operations)
 - [Azure architecture icons](https://learn.microsoft.com/en-us/azure/architecture/icons/)
 
-_Last updated: 2026-10-29_
+_Last updated: 2026-12-11_
