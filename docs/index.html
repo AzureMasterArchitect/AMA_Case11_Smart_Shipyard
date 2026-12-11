@@ -186,9 +186,9 @@
 </table>
 </div>
 
-<p>Some of these services are in preview, including hosted agents and parts of Foundry Control Plane and Foundry IQ. Each has
-  a fallback that changes nothing else. For example, the orchestrator runs on Container Apps today and can move to a hosted
-  agent later.</p>
+<p>Some of these services are in preview, including parts of Foundry Control Plane and Foundry IQ. Each has a fallback that
+  changes nothing else. Hosted agents are generally available, but my build runs the orchestrator on Container Apps by design,
+  for reasons I give below.</p>
 
 <h2>What I built: a deployable slice</h2>
 <p>The repository implements the live-demo slice of this design: one subscription, one region, synthetic data, with the
@@ -203,9 +203,12 @@
 
 <p>Three build decisions are worth calling out, because each one trades the reference design against what a demo needs:</p>
 <ul>
-  <li><strong>Container Apps for the orchestrator.</strong> Hosted agents were in preview and scale to zero after an idle
-    timeout, and a live demo needs a warm runtime. The same image serves the hosted-agent port, so it can be registered as a
-    Foundry hosted agent later. Checkpoints go to Cosmos DB.</li>
+  <li><strong>Container Apps for the orchestrator.</strong> Hosted agents run each session in its own sandbox and scale to
+    zero when idle. My orchestrator is one always-on service instead: its single warm replica streams live events to the UI
+    and calls the solver, both over internal ingress in one Container Apps environment. Container Apps gives me direct
+    control over its replicas, ingress and per-agent identities, and one <code>azd up</code> deploys it with everything
+    else. The same image serves the hosted-agent port, so it can be registered as a Foundry hosted agent later. Checkpoints
+    go to Cosmos DB.</li>
   <li><strong>Four agents in one process, with four identities.</strong> Separate deployments would add four cold starts and
     four network hops. Each agent still gets its own user-assigned managed identity, and none of them has a Cosmos DB role:
     they read yard data only through read-only MCP tools on Azure Functions.</li>
